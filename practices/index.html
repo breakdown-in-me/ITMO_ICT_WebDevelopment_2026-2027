@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Практические работы - Альпинистский клуб</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Альпинистский клуб</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Лабораторная работа 3</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../api/" class="nav-link">API</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Практические работы</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../api/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" class="nav-link disabled">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#_1" class="nav-link">Практические работы</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#31-django-orm" class="nav-link">Практика 3.1. Запросы Django ORM</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#32-drf" class="nav-link">Практика 3.2. Сериализация и представления DRF</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="_1">Практические работы</h1>
+<h2 id="31-django-orm">Практика 3.1. Запросы Django ORM</h2>
+<p>Практика использует структуру проекта 2.1 с моделями автовладельца, автомобиля, водительского удостоверения и владения. Учебная база отдельная, поэтому запуски не меняют данные ЛР2 и альпинистского клуба.</p>
+<pre><code class="language-powershell">python manage.py migrate --settings=practice_3_1.settings
+python manage.py practice31 --settings=practice_3_1.settings
+</code></pre>
+<ol>
+<li>Команда создаёт семь автовладельцев и шесть автомобилей. Каждый получает водительское удостоверение и связан с автомобилями через <code>Ownership</code>, где записаны даты владения.</li>
+<li>Фильтры находят Toyota, водителей по имени Олег, удостоверение случайного владельца по ID, владельцев красных машин и владельцев, у которых период владения начался в 2010 году. Для обратных запросов используются <code>related_name</code> и <code>distinct()</code>.</li>
+<li>Агрегаты находят самую раннюю дату выдачи удостоверения и самое позднее начало владения Corolla. Также выводятся количества машин по водителям и маркам, а владельцы сортируются по дате выдачи.</li>
+</ol>
+<p>Примеры результата: у Toyota две машины, самая ранняя дата выдачи 2007-05-12, последнее начало владения Corolla 2016-01-01. Повторный запуск не создаёт дубликаты.</p>
+<h2 id="32-drf">Практика 3.2. Сериализация и представления DRF</h2>
+<p>Запустите основной Django-проект командой <code>python manage.py runserver</code>. Учебные маршруты имеют префикс <code>/practice-3-2/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Методы</th>
+<th>Путь</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET, POST</td>
+<td><code>/practice-3-2/skills/</code></td>
+<td>Просмотр и добавление умений.</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/practice-3-2/professions/</code></td>
+<td>Просмотр и добавление профессий.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/practice-3-2/warriors/</code></td>
+<td>Все воины с вложенной профессией.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/practice-3-2/warriors/</code></td>
+<td>Создание воина, профессия и умения передаются по ID.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/practice-3-2/warriors/skills/</code></td>
+<td>Все воины со своими умениями и их уровнями.</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/practice-3-2/warriors/{id}/</code></td>
+<td>Получить полную карточку, изменить или удалить воина по ID.</td>
+</tr>
+</tbody>
+</table>
+<p>Пример сценария в PowerShell. Его можно выполнить один раз на пустой учебной базе.</p>
+<pre><code class="language-powershell">$practice = 'http://127.0.0.1:8000/practice-3-2'
+$job = Invoke-RestMethod &quot;$practice/professions/&quot; -Method Post -ContentType 'application/json' -Body '{&quot;title&quot;:&quot;Tracker&quot;}'
+$skill = Invoke-RestMethod &quot;$practice/skills/&quot; -Method Post -ContentType 'application/json' -Body '{&quot;title&quot;:&quot;Navigation&quot;}'
+$body = @{
+    name = 'Irwin'
+    race = 'human'
+    level = 4
+    profession = $job.id
+    skills = @(@{ skill = $skill.id; level = 2 })
+} | ConvertTo-Json -Depth 4
+$warrior = Invoke-RestMethod &quot;$practice/warriors/&quot; -Method Post -ContentType 'application/json' -Body $body
+Invoke-RestMethod &quot;$practice/warriors/&quot;
+Invoke-RestMethod &quot;$practice/warriors/skills/&quot;
+Invoke-RestMethod &quot;$practice/warriors/$($warrior.id)/&quot;
+Invoke-RestMethod &quot;$practice/warriors/$($warrior.id)/&quot; -Method Patch -ContentType 'application/json' -Body '{&quot;level&quot;:5}'
+Invoke-RestMethod &quot;$practice/warriors/$($warrior.id)/&quot; -Method Delete
+</code></pre>
+<p>Поле <code>race</code> принимает <code>human</code>, <code>elf</code>, <code>dwarf</code> или <code>orc</code>. В <code>PATCH</code> отсутствие <code>skills</code> сохраняет прежний список. Если поле передано, оно заменяет список целиком. Пустой массив удаляет умения воина.</p>
+<p>Условия практик доступны на страницах <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab3/practice1/">3.1</a> и <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab3/practice2/">3.2</a>.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

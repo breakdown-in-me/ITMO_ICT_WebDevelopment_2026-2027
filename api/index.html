@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>API - Альпинистский клуб</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Альпинистский клуб</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Лабораторная работа 3</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">API</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../practices/" class="nav-link">Практические работы</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href=".." class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../practices/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#api" class="nav-link">API альпинистского клуба</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#uchotnye-zapisi" class="nav-link">Учётные записи</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">Сущности</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_4" class="nav-link">Аналитика и отчёт</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="api">API альпинистского клуба</h1>
+<p>Основной адрес для локального запуска: <code>http://127.0.0.1:8000</code>. У запросов с JSON должен быть заголовок <code>Content-Type: application/json</code>.</p>
+<h2 id="uchotnye-zapisi">Учётные записи</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Данные</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/users/</code></td>
+<td><code>username</code>, <code>password</code>, необязательный <code>email</code>.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/token/login/</code></td>
+<td><code>username</code> и <code>password</code>. Ответ содержит <code>auth_token</code>.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/auth/users/me/</code></td>
+<td>Данные текущего пользователя.</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/api/auth/users/me/</code></td>
+<td>Изменение данных текущего пользователя, например <code>email</code>.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/token/logout/</code></td>
+<td>Удаление активного токена.</td>
+</tr>
+</tbody>
+</table>
+<p>В защищённых запросах передавайте заголовок <code>Authorization: Token &lt;auth_token&gt;</code>. После регистрации пользователь может читать данные. Создавать и менять записи клуба может сотрудник с флагом <code>is_staff</code>. Для защиты можно использовать учётную запись, созданную командой <code>createsuperuser</code>.</p>
+<pre><code class="language-powershell">$base = 'http://127.0.0.1:8000'
+$credential = Get-Credential -Message 'Учётная запись Django'
+$body = @{
+    username = $credential.UserName
+    password = $credential.GetNetworkCredential().Password
+} | ConvertTo-Json
+$login = Invoke-RestMethod &quot;$base/api/auth/token/login/&quot; -Method Post -ContentType 'application/json' -Body $body
+$headers = @{ Authorization = &quot;Token $($login.auth_token)&quot; }
+Invoke-RestMethod &quot;$base/api/auth/users/me/&quot; -Headers $headers
+</code></pre>
+<h2 id="_1">Сущности</h2>
+<p>Для каждой коллекции работают <code>GET</code> и <code>POST</code>. Для записи <code>{id}/</code> работают <code>GET</code>, <code>PUT</code>, <code>PATCH</code> и <code>DELETE</code>. Коллекции разбиты на страницы по 25 записей. В ответе списка поля <code>count</code>, <code>next</code>, <code>previous</code> и <code>results</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Путь коллекции</th>
+<th>Поля записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/clubs/</code></td>
+<td><code>name</code>, <code>country</code>, <code>city</code>, <code>contact_name</code>, <code>email</code>, <code>phone</code>.</td>
+</tr>
+<tr>
+<td><code>/api/climbers/</code></td>
+<td><code>club</code> (ID), <code>full_name</code>, <code>address</code>.</td>
+</tr>
+<tr>
+<td><code>/api/mountains/</code></td>
+<td><code>name</code>, <code>height_m</code>, <code>country</code>, <code>region</code>.</td>
+</tr>
+<tr>
+<td><code>/api/ascents/</code></td>
+<td><code>mountain</code> и <code>organizer_club</code> (ID), <code>route_description</code>, <code>planned_start_at</code>, <code>planned_end_at</code>, необязательные <code>actual_start_at</code>, <code>actual_end_at</code>, <code>group_success</code> и <code>group_notes</code>.</td>
+</tr>
+<tr>
+<td><code>/api/participations/</code></td>
+<td><code>ascent</code> и <code>climber</code> (ID), необязательные <code>summit_reached</code> и <code>incident</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Для клубов, альпинистов, вершин и восхождений есть поиск через <code>?search=...</code>. Если запись используется в других данных, удаление защищённой записи отвечает <code>409 Conflict</code>. Проверки полей возвращают <code>400 Bad Request</code>.</p>
+<h3 id="_2">Вложенные ответы</h3>
+<ul>
+<li><code>GET /api/mountains/{id}/</code> возвращает вершину и массив <code>ascents</code>. Это связь 1:N.</li>
+<li><code>GET /api/ascents/{id}/</code> возвращает восхождение и массив <code>participants</code>. У каждой записи есть вложенный объект <code>climber</code>, результат и описание происшествия. Это связь M:N через <code>participation</code>.</li>
+</ul>
+<h3 id="_3">Как закрыть восхождение</h3>
+<ol>
+<li>Создать восхождение, передать ID вершины и организатора, маршрут и плановые даты.</li>
+<li>Создать записи об участии через <code>POST /api/participations/</code>.</li>
+<li>Указать фактический старт через <code>PATCH /api/ascents/{id}/</code>.</li>
+<li>Указать <code>summit_reached</code> для каждого участника. Значение <code>false</code> означает, что он не дошёл до вершины. В <code>incident</code> можно описать происшествие.</li>
+<li>Передать <code>actual_end_at</code> и <code>group_success</code> через <code>PATCH /api/ascents/{id}/</code>. В <code>group_notes</code> при необходимости добавить пояснение.</li>
+</ol>
+<p>Передавайте даты и время в ISO 8601, например <code>2026-07-04T06:00:00+03:00</code>. Поля <code>planned_duration</code> и <code>actual_duration</code> возвращаются в ответах.</p>
+<h2 id="_4">Аналитика и отчёт</h2>
+<p>Для запросов с периодом нужны параметры <code>date_from</code> и <code>date_to</code> в формате <code>ГГГГ-ММ-ДД</code>. Обе даты включены, границы берутся по московскому времени. В выборку входит фактически начавшееся восхождение, которое пересекает период. Если дата завершения ещё отсутствует, для проверки пересечения используется текущее время.</p>
+<table>
+<thead>
+<tr>
+<th>GET</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/analytics/climbers-by-period/</code></td>
+<td>Альпинисты, участвовавшие в восхождениях за период. Каждый человек возвращается один раз.</td>
+</tr>
+<tr>
+<td><code>/api/analytics/ascents-by-period/</code></td>
+<td>Группы, совершавшие восхождения за период.</td>
+</tr>
+<tr>
+<td><code>/api/analytics/climbers-per-mountain/</code></td>
+<td>Число разных людей, достигших каждой вершины.</td>
+</tr>
+<tr>
+<td><code>/api/analytics/unattempted-mountains/</code></td>
+<td>Вершины, для которых ещё не зарегистрировано фактическое начало восхождения.</td>
+</tr>
+<tr>
+<td><code>/api/analytics/ascents-per-climber/</code></td>
+<td>Сколько попыток совершил каждый альпинист на каждой горе. Учитываются начатые восхождения с любым исходом.</td>
+</tr>
+<tr>
+<td><code>/api/reports/ascents/</code></td>
+<td>По каждой вершине возвращает группы по времени старта, численность каждой группы и общий итог <code>total_participations</code>. Повторное участие того же человека в другой группе считается отдельно.</td>
+</tr>
+</tbody>
+</table>
+<p>Пример запроса после загрузки демонстрационных данных.</p>
+<pre><code class="language-powershell">Invoke-RestMethod &quot;$base/api/reports/ascents/?date_from=2026-06-01&amp;date_to=2026-07-31&quot; -Headers $headers
+</code></pre></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
